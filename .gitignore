@@ -1,0 +1,9 @@
+# Base SQLite de test : jamais dans Git
+*.db
+
+# Secrets locaux (mots de passe, tokens de test)
+.env
+
+# Éditeurs / OS
+.vscode/
+.DS_Store
