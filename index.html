@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pol-eat-heck</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/outils.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/catalogue.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Pol-eat-heck</h1>
+      <p>Réservation de repas à la cantine. Le paiement se fait sur place, au retrait.</p>
+    </header>
+
+    <main>
+      <section id="catalogue">
+        <p>
+          <label for="pickup-date">Date de retrait</label>
+          <input type="date" id="pickup-date">
+        </p>
+        <p id="closing-message" class="error"></p>
+        <p id="catalogue-message" role="status"></p>
+        <button type="button" id="retry-button" hidden>Réessayer</button>
+
+        <h2>Produits</h2>
+        <div class="table-scroll">
+          <table id="products-table">
+            <thead>
+              <tr><th>Nom</th><th>Prix</th><th>Stock</th><th>Quantité</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h2>Menus</h2>
+        <div class="table-scroll">
+          <table id="menus-table">
+            <thead>
+              <tr><th>Nom</th><th>Composition</th><th>Prix</th><th>Quantité</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h2>Jours de fermeture</h2>
+        <ul id="closing-list"></ul>
+      </section>
+    </main>
+  </body>
+</html>
