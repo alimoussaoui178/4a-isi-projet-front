@@ -31,6 +31,10 @@ function readCart() {
 }
 
 async function placeOrder() {
+  if (selectedClosing) {
+    showResult("order-message", "Commande impossible : la cantine est fermée ce jour-là. Choisissez une autre date.", true);
+    return;
+  }
   const items = readCart();
   if (items.length === 0) {
     showResult("order-message", "Indiquez au moins une quantité dans le catalogue.", true);
@@ -80,14 +84,14 @@ async function loadMyOrders() {
   if (!getToken()) {
     return;
   }
-  showMessage("orders-message", "Chargement…");
+  showResult("orders-message", "Chargement…", false);
   try {
     const orders = await callApi("/users/me/orders");
     showMyOrders(orders);
     showMessage("orders-message", "");
   } catch (error) {
     handleExpiredSession(error);
-    showMessage("orders-message", error.message);
+    showResult("orders-message", error.message, true);
   }
 }
 
@@ -142,12 +146,13 @@ async function cancelOrder(orderId) {
   }
   try {
     await callApi("/orders/" + orderId, "DELETE"); // 204 : pas de contenu
-    showResult("order-message", "Commande n°" + orderId + " annulée.", false);
     await loadMyOrders();
     await loadCatalogue(); // le stock des produits est rendu
+    // Message à côté du tableau « Mes commandes », après le rechargement qui l'efface
+    showResult("orders-message", "Commande n°" + orderId + " annulée.", false);
   } catch (error) {
     handleExpiredSession(error);
-    showResult("order-message", error.message, true);
+    showResult("orders-message", error.message, true);
   }
 }
 
