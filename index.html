@@ -8,16 +8,74 @@
     <script src="js/outils.js" defer></script>
     <script src="js/api.js" defer></script>
     <script src="js/catalogue.js" defer></script>
+    <script src="js/compte.js" defer></script>
+    <script src="js/commandes.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
     <header>
       <h1>Pol-eat-heck</h1>
       <p>Réservation de repas à la cantine. Le paiement se fait sur place, au retrait.</p>
+      <nav>
+        <a href="#catalogue">Catalogue</a> |
+        <a href="#compte">Mon compte</a> |
+        <a href="#commandes">Mes commandes</a>
+      </nav>
     </header>
 
     <main>
+      <section id="compte">
+        <h2>Mon compte</h2>
+
+        <div data-role="visitor">
+          <h3>Connexion</h3>
+          <form id="login-form">
+            <p>
+              <label for="login-username">Nom d'utilisateur</label>
+              <input type="text" id="login-username" name="username" autocomplete="username" required>
+            </p>
+            <p>
+              <label for="login-password">Mot de passe</label>
+              <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+            </p>
+            <button type="submit">Se connecter</button>
+          </form>
+          <p id="login-message" role="status"></p>
+
+          <h3>Créer un compte</h3>
+          <form id="register-form">
+            <p>
+              <label for="register-username">Nom d'utilisateur (3 à 30 caractères)</label>
+              <input type="text" id="register-username" name="username" minlength="3" maxlength="30" autocomplete="username" required>
+            </p>
+            <button type="submit">Créer mon compte</button>
+          </form>
+          <p id="register-message" role="status"></p>
+          <p id="new-password" class="success"></p>
+        </div>
+
+        <div data-role="user" hidden>
+          <p>Connecté : <strong id="user-name"></strong></p>
+          <button type="button" id="logout-button">Se déconnecter</button>
+
+          <h3>Changer de mot de passe</h3>
+          <form id="password-form">
+            <p>
+              <label for="old-password">Mot de passe actuel</label>
+              <input type="password" id="old-password" name="old_password" autocomplete="current-password" required>
+            </p>
+            <p>
+              <label for="new-password-input">Nouveau mot de passe (8 caractères minimum)</label>
+              <input type="password" id="new-password-input" name="new_password" minlength="8" autocomplete="new-password" required>
+            </p>
+            <button type="submit">Enregistrer</button>
+          </form>
+          <p id="password-message" role="status"></p>
+        </div>
+      </section>
+
       <section id="catalogue">
+        <h2>Catalogue</h2>
         <p>
           <label for="pickup-date">Date de retrait</label>
           <input type="date" id="pickup-date">
@@ -46,8 +104,32 @@
           </table>
         </div>
 
+        <h2>Commander</h2>
+        <p data-role="visitor">Connectez-vous (section « Mon compte ») pour commander.</p>
+        <p data-role="user" hidden>
+          Indiquez les quantités ci-dessus, puis :
+          <button type="button" id="order-button">Commander</button>
+        </p>
+        <p id="order-message" role="status"></p>
+
         <h2>Jours de fermeture</h2>
         <ul id="closing-list"></ul>
+      </section>
+
+      <section id="commandes" data-role="user" hidden>
+        <h2>Mes commandes</h2>
+        <p>
+          <button type="button" id="orders-refresh">Actualiser</button>
+          <span id="orders-message" role="status"></span>
+        </p>
+        <div class="table-scroll">
+          <table id="orders-table">
+            <thead>
+              <tr><th>N°</th><th>Retrait</th><th>Statut</th><th>Détail</th><th>Total</th><th>Action</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </section>
     </main>
   </body>
