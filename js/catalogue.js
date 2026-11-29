@@ -24,6 +24,7 @@ async function loadCatalogue() {
   document.getElementById("retry-button").hidden = true;
 
   if (date === "" || date < isoDate(1)) {
+    clearCatalogue();
     showMessage("catalogue-message", "Choisissez une date à partir de demain.");
     return;
   }
@@ -47,9 +48,17 @@ async function loadCatalogue() {
     if (loadNumber !== catalogueLoadNumber) {
       return;
     }
+    clearCatalogue();
     showMessage("catalogue-message", error.message);
     document.getElementById("retry-button").hidden = false;
   }
+}
+
+// Vide les tableaux : on n'affiche jamais les menus ou la fermeture d'une autre date.
+function clearCatalogue() {
+  document.querySelector("#products-table tbody").replaceChildren();
+  document.querySelector("#menus-table tbody").replaceChildren();
+  showMessage("closing-message", "");
 }
 
 function showProducts(products, closing) {
