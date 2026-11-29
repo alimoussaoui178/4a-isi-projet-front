@@ -38,4 +38,5 @@ Puis ouvrir http://localhost:8000/.
 | `js/outils.js` | Prix en euros, dates, jours de la semaine |
 | `js/api.js` | `callApi()` : appel fetch, token, réponses 204 et erreurs FastAPI |
 | `js/catalogue.js` | Catalogue public : produits, menus du jour, fermetures |
+| `js/compte.js` | Inscription (mot de passe affiché une fois), connexion, déconnexion, mot de passe, affichage selon le rôle |
 | `js/main.js` | Démarrage de la page |
