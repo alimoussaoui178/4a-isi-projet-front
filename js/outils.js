@@ -6,6 +6,21 @@ function formatPrice(cents) {
   return (cents / 100).toFixed(2).replace(".", ",") + " €";
 }
 
+// Saisie admin en euros -> centimes entiers : "4,50" ou "4.5" -> 450.
+// Renvoie null si la saisie n'est pas un montant positif ou nul.
+function eurosToCents(text) {
+  const euros = Number(String(text).trim().replace(",", "."));
+  if (String(text).trim() === "" || !Number.isFinite(euros) || euros < 0) {
+    return null;
+  }
+  return Math.round(euros * 100);
+}
+
+// 450 -> "4.50" : valeur de départ d'un champ <input type="number"> en euros
+function centsToEuros(cents) {
+  return (cents / 100).toFixed(2);
+}
+
 // Date du jour + n jours, au format YYYY-MM-DD (heure locale du navigateur)
 function isoDate(daysFromToday) {
   const day = new Date();
