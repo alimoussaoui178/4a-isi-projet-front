@@ -12,6 +12,7 @@
     <script src="js/commandes.js" defer></script>
     <script src="js/admin.js" defer></script>
     <script src="js/admin-comptes.js" defer></script>
+    <script src="js/admin-commandes.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -192,6 +193,22 @@
           <table id="admin-users-table">
             <thead>
               <tr><th>Nom</th><th>Rôle</th><th>État</th><th>Action</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h3>Commandes d'un jour</h3>
+        <p>
+          <label for="day-orders-date">Date de retrait</label>
+          <input type="date" id="day-orders-date">
+          <button type="button" id="day-orders-refresh">Actualiser</button>
+        </p>
+        <p id="day-orders-message" role="status"></p>
+        <div class="table-scroll">
+          <table id="day-orders-table">
+            <thead>
+              <tr><th>N°</th><th>Client</th><th>Statut</th><th>Détail</th><th>Total</th><th>Action</th></tr>
             </thead>
             <tbody></tbody>
           </table>
