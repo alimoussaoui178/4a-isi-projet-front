@@ -121,7 +121,7 @@ function showAccount() {
     const role = currentUser.role === "admin" ? "administrateur" : "utilisateur";
     showMessage("user-name", currentUser.username + " (" + role + ")");
     loadMyOrders();
-    loadAdminProducts(); // ne fait rien si l'utilisateur n'est pas admin
+    loadAdminScreens(); // ne fait rien si l'utilisateur n'est pas admin
   } else {
     clearMyOrders();
   }

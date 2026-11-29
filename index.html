@@ -11,6 +11,7 @@
     <script src="js/compte.js" defer></script>
     <script src="js/commandes.js" defer></script>
     <script src="js/admin.js" defer></script>
+    <script src="js/admin-comptes.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -180,6 +181,21 @@
           <button type="submit">Créer le produit</button>
         </form>
         <p id="product-form-message" role="status"></p>
+
+        <h3>Comptes</h3>
+        <p>Un compte bloqué ne peut plus se connecter.</p>
+        <p>
+          <button type="button" id="users-refresh">Actualiser</button>
+          <span id="users-message" role="status"></span>
+        </p>
+        <div class="table-scroll">
+          <table id="admin-users-table">
+            <thead>
+              <tr><th>Nom</th><th>Rôle</th><th>État</th><th>Action</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </section>
     </main>
   </body>
