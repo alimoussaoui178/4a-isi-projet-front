@@ -5,6 +5,9 @@
 // un chargement, on ignore la réponse de l'ancienne date.
 let catalogueLoadNumber = 0;
 
+// Fermeture de la date affichée ({date, reason}), ou null si la cantine est ouverte
+let selectedClosing = null;
+
 function startCatalogue() {
   const dateInput = document.getElementById("pickup-date");
   dateInput.min = isoDate(1); // le back n'accepte que les dates futures
@@ -40,6 +43,7 @@ async function loadCatalogue() {
       return; // une autre date a été choisie entre-temps
     }
     const closing = closings.find((day) => day.date === date);
+    selectedClosing = closing || null;
     showProducts(products, closing);
     showMenus(menus, closing);
     showClosings(closings, closing);
@@ -56,6 +60,7 @@ async function loadCatalogue() {
 
 // Vide les tableaux : on n'affiche jamais les menus ou la fermeture d'une autre date.
 function clearCatalogue() {
+  selectedClosing = null;
   document.querySelector("#products-table tbody").replaceChildren();
   document.querySelector("#menus-table tbody").replaceChildren();
   showMessage("closing-message", "");

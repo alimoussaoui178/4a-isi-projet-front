@@ -31,6 +31,10 @@ function readCart() {
 }
 
 async function placeOrder() {
+  if (selectedClosing) {
+    showResult("order-message", "Commande impossible : la cantine est fermée ce jour-là. Choisissez une autre date.", true);
+    return;
+  }
   const items = readCart();
   if (items.length === 0) {
     showResult("order-message", "Indiquez au moins une quantité dans le catalogue.", true);
