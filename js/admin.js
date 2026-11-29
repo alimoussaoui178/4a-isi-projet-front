@@ -10,9 +10,10 @@ function startAdmin() {
 }
 
 // Appelée à la connexion : charge tous les tableaux d'administration (rien pour un user simple)
-function loadAdminScreens() {
+async function loadAdminScreens() {
   loadAdminProducts();
-  loadAdminUsers();
+  await loadAdminUsers(); // d'abord les noms des comptes, affichés dans les commandes
+  loadDayOrders();
 }
 
 async function loadAdminProducts() {
@@ -222,6 +223,7 @@ function clearAdmin() {
   showMessage("admin-message", "");
   showMessage("product-form-message", "");
   clearAdminUsers();
+  clearDayOrders();
 }
 
 function makeInput(type, value, label) {
