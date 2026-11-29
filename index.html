@@ -9,6 +9,7 @@
     <script src="js/api.js" defer></script>
     <script src="js/catalogue.js" defer></script>
     <script src="js/compte.js" defer></script>
+    <script src="js/commandes.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -17,7 +18,8 @@
       <p>Réservation de repas à la cantine. Le paiement se fait sur place, au retrait.</p>
       <nav>
         <a href="#catalogue">Catalogue</a> |
-        <a href="#compte">Mon compte</a>
+        <a href="#compte">Mon compte</a> |
+        <a href="#commandes">Mes commandes</a>
       </nav>
     </header>
 
@@ -102,8 +104,32 @@
           </table>
         </div>
 
+        <h2>Commander</h2>
+        <p data-role="visitor">Connectez-vous (section « Mon compte ») pour commander.</p>
+        <p data-role="user" hidden>
+          Indiquez les quantités ci-dessus, puis :
+          <button type="button" id="order-button">Commander</button>
+        </p>
+        <p id="order-message" role="status"></p>
+
         <h2>Jours de fermeture</h2>
         <ul id="closing-list"></ul>
+      </section>
+
+      <section id="commandes" data-role="user" hidden>
+        <h2>Mes commandes</h2>
+        <p>
+          <button type="button" id="orders-refresh">Actualiser</button>
+          <span id="orders-message" role="status"></span>
+        </p>
+        <div class="table-scroll">
+          <table id="orders-table">
+            <thead>
+              <tr><th>N°</th><th>Retrait</th><th>Statut</th><th>Détail</th><th>Total</th><th>Action</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </section>
     </main>
   </body>

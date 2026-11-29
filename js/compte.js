@@ -120,6 +120,9 @@ function showAccount() {
   if (currentUser) {
     const role = currentUser.role === "admin" ? "administrateur" : "utilisateur";
     showMessage("user-name", currentUser.username + " (" + role + ")");
+    loadMyOrders();
+  } else {
+    clearMyOrders();
   }
 }
 
