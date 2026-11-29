@@ -40,4 +40,5 @@ Puis ouvrir http://localhost:8000/.
 | `js/catalogue.js` | Catalogue public : produits, menus du jour, fermetures |
 | `js/compte.js` | Inscription (mot de passe affiché une fois), connexion, déconnexion, mot de passe, affichage selon le rôle |
 | `js/commandes.js` | Bouton « Commander » (POST /api/orders), « Mes commandes » et annulation d'une commande en attente |
+| `js/admin.js` | Administration des produits (admin seulement) : création, modification du prix, du stock et de la disponibilité, suppression (409 : proposer de rendre indisponible) |
 | `js/main.js` | Démarrage de la page |

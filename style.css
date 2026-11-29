@@ -44,6 +44,27 @@ label {
   margin-bottom: 4px;
 }
 
+/* Label à côté d'une case à cocher */
+label.inline {
+  display: inline;
+}
+
+/* Champs du tableau d'administration */
+#admin-products-table input[type="text"] {
+  width: 100%;
+  min-width: 10em;
+  box-sizing: border-box;
+  margin-bottom: 4px;
+}
+
+input.price {
+  width: 6em;
+}
+
+td button {
+  margin: 0 4px 4px 0;
+}
+
 input,
 select,
 button {
