@@ -29,6 +29,12 @@ th {
   overflow-x: auto;
 }
 
+/* Lignes d'une commande, dans une cellule du tableau « Mes commandes » */
+td ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
 input.quantity {
   width: 4em;
 }
