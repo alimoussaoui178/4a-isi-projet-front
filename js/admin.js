@@ -6,6 +6,13 @@
 function startAdmin() {
   document.getElementById("product-form").addEventListener("submit", createProduct);
   document.getElementById("admin-refresh").addEventListener("click", loadAdminProducts);
+  document.getElementById("users-refresh").addEventListener("click", loadAdminUsers);
+}
+
+// Appelée à la connexion : charge tous les tableaux d'administration (rien pour un user simple)
+function loadAdminScreens() {
+  loadAdminProducts();
+  loadAdminUsers();
 }
 
 async function loadAdminProducts() {
@@ -209,11 +216,12 @@ function adminErrorMessage(error) {
   return error.message;
 }
 
-// À la déconnexion : le tableau admin est vidé
+// À la déconnexion : les tableaux admin sont vidés
 function clearAdmin() {
   document.querySelector("#admin-products-table tbody").replaceChildren();
   showMessage("admin-message", "");
   showMessage("product-form-message", "");
+  clearAdminUsers();
 }
 
 function makeInput(type, value, label) {
