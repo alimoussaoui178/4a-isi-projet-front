@@ -68,12 +68,12 @@ Après une fusion dans `main`, mettre à jour le sous-module côté back : `git 
 | --- | --- | --- |
 | `index.html` | Structure de la page : compte, catalogue, mes commandes, administration | — |
 | `style.css` | Mise en forme simple, tableaux qui défilent sur téléphone | — |
-| `js/outils.js` | Prix, dates, jours de la semaine | `formatPrice()` (450 → « 4,50 € »), `eurosToCents()`, `isoDate()`, `formatDate()`, `makeCell()`, `showMessage()` |
+| `js/outils.js` | Prix, dates, jours de la semaine, bouton à deux clics | `formatPrice()` (450 → « 4,50 € »), `eurosToCents()`, `makeConfirmButton()`, `isoDate()`, `formatDate()`, `makeCell()`, `showMessage()` |
 | `js/api.js` | Tous les appels à l'API | `callApi(path, method, body)` : fetch, token, réponse 204, erreurs FastAPI traduites ; `getToken()`, `saveToken()`, `forgetToken()` |
 | `js/catalogue.js` | Catalogue public (sans compte) | `loadCatalogue()`, `showProducts()`, `showMenus()`, `showClosings()`, `clearCatalogue()` |
 | `js/compte.js` | Inscription, connexion, déconnexion, mot de passe, affichage selon le rôle | `register()`, `showGeneratedPassword()`, `login()`, `logout()`, `changePassword()`, `showAccount()`, `canSee()` |
 | `js/commandes.js` | Commander, « Mes commandes », annulation | `placeOrder()`, `readCart()`, `loadMyOrders()`, `showMyOrders()`, `cancelOrder()` |
-| `js/admin.js` | Admin : produits (créer, modifier, supprimer ou rendre indisponible) | `loadAdminScreens()`, `loadAdminProducts()`, `saveProduct()`, `deleteProduct()`, `offerToHide()`, `createProduct()` |
+| `js/admin.js` | Admin : produits (créer, modifier, supprimer ou rendre indisponible) | `loadAdminScreens()`, `loadAdminProducts()`, `saveProduct()`, `deleteProduct()`, `createProduct()` |
 | `js/admin-comptes.js` | Admin : comptes (bloquer, débloquer) | `loadAdminUsers()`, `setBlocked()` |
 | `js/admin-commandes.js` | Admin : commandes d'un jour (retirée, non retirée) | `loadDayOrders()`, `setOrderStatus()` |
 | `js/admin-menus.js` | Admin : menus (créer, changer les jours servis et la période, supprimer) | `loadAdminMenus()`, `createMenu()`, `saveAvailability()`, `deleteMenu()` |

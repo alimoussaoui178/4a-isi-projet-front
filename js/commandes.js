@@ -127,23 +127,17 @@ function makeOrderLinesCell(items) {
   return cell;
 }
 
-// Bouton « Annuler » : seulement pour une commande en attente dont la date n'est pas passée
+// Bouton « Annuler » : seulement pour une commande en attente dont la date n'est pas passée.
+// Deux clics : « Annuler » puis « Confirmer l'annulation » (voir makeConfirmButton dans outils.js).
 function makeCancelCell(order) {
   const cell = document.createElement("td");
   if (order.status === "pending" && order.pickup_date > isoDate(0)) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = "Annuler";
-    button.addEventListener("click", () => cancelOrder(order.id));
-    cell.append(button);
+    cell.append(makeConfirmButton("Annuler", "Confirmer l'annulation", () => cancelOrder(order.id)));
   }
   return cell;
 }
 
 async function cancelOrder(orderId) {
-  if (!confirm("Annuler la commande n°" + orderId + " ?")) {
-    return;
-  }
   try {
     await callApi("/orders/" + orderId, "DELETE"); // 204 : pas de contenu
     await loadMyOrders();

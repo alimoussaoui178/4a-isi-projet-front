@@ -84,6 +84,12 @@ button {
   display: none;
 }
 
+/* Bouton en attente du 2e clic (« Confirmer l'annulation »…) */
+button.confirm {
+  color: #b00000;
+  font-weight: bold;
+}
+
 /* Cases à cocher des formulaires admin (jours, produits d'un menu) */
 fieldset {
   margin: 0 0 12px;
