@@ -21,7 +21,8 @@ function startOrders() {
 // Lit les champs « Quantité » du catalogue et renvoie les lignes de la commande
 function readCart() {
   const items = [];
-  for (const input of document.querySelectorAll("input.quantity")) {
+  // Seulement les champs du catalogue (le tableau admin a aussi des champs nombre)
+  for (const input of document.querySelectorAll("#catalogue input.quantity")) {
     const quantity = Number(input.value);
     if (quantity > 0) {
       items.push({ kind: input.dataset.kind, item_id: Number(input.dataset.id), quantity: quantity });
