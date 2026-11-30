@@ -88,6 +88,7 @@ function describeFieldError(fieldError) {
     greater_than_equal: "doit être supérieur ou égal à " + ctx.ge,
     too_short: "au moins " + ctx.min_length + " élément(s)",
     int_parsing: "nombre entier attendu",
+    int_type: "nombre entier attendu",
     date_from_datetime_parsing: "date attendue au format AAAA-MM-JJ",
     date_parsing: "date attendue au format AAAA-MM-JJ",
   };

@@ -59,7 +59,7 @@ function makeAdminRow(product) {
   const stock = makeInput("number", product.stock, "Stock : " + product.name);
   stock.min = "0";
   stock.step = "1";
-  stock.className = "quantity";
+  stock.className = "stock"; // pas « quantity » : cette classe désigne les champs du panier
   const available = makeInput("checkbox", "", "Disponible : " + product.name);
   available.checked = product.is_available;
 
