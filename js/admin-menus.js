@@ -51,7 +51,7 @@ function showAdminMenus(menus) {
       makeCell(menu.products.map((product) => product.name).join(", ")),
       makeCell(formatPrice(menu.price_cents)),
       makeCell(describeAvailability(menu.availability)),
-      makeCellWith(makeButton("Supprimer", () => deleteMenu(menu))),
+      makeCellWith(makeConfirmButton("Supprimer", "Confirmer la suppression", () => deleteMenu(menu))),
     );
     tbody.append(row);
   }
@@ -208,9 +208,6 @@ async function saveAvailability(event) {
 }
 
 async function deleteMenu(menu) {
-  if (!confirm("Supprimer définitivement le menu « " + menu.name + " » ?")) {
-    return;
-  }
   try {
     await callApi("/menus/" + menu.id, "DELETE"); // 204 : pas de contenu
     await loadAdminMenus();

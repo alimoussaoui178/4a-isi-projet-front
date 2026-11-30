@@ -35,7 +35,7 @@ function showAdminClosings(closings) {
     row.append(
       makeCell(day.date),
       makeCell(day.reason || ""),
-      makeCellWith(makeButton("Rouvrir", () => deleteClosing(day))),
+      makeCellWith(makeConfirmButton("Rouvrir", "Confirmer la réouverture", () => deleteClosing(day))),
     );
     tbody.append(row);
   }
@@ -65,9 +65,6 @@ async function createClosing(event) {
 }
 
 async function deleteClosing(day) {
-  if (!confirm("Rouvrir la cantine le " + formatDate(day.date) + " ?")) {
-    return;
-  }
   try {
     await callApi("/closing-days/" + day.date, "DELETE"); // 204 : pas de contenu
     await refreshClosings("Cantine rouverte le " + formatDate(day.date) + ".");

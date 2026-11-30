@@ -52,6 +52,46 @@ function weekdayList(weekdays) {
   return weekdays.map((number) => WEEKDAY_NAMES[number]).join(", ");
 }
 
+// Bouton d'une action qu'on ne peut pas défaire (annuler une commande, supprimer…).
+// 1er clic : le bouton devient « confirmText » ; 2e clic : l'action part.
+// Sans 2e clic, il revient à son texte au bout de 5 secondes.
+// On n'utilise pas confirm() : certains navigateurs bloquent cette fenêtre,
+// et confirm() répond alors « non » sans rien afficher (le clic ne faisait rien).
+function makeConfirmButton(text, confirmText, onConfirm) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = text;
+  button.addEventListener("click", async () => {
+    if (button.dataset.armed !== "yes") {
+      armConfirmButton(button, text, confirmText);
+      return;
+    }
+    button.disabled = true;
+    await onConfirm();
+    button.disabled = false;
+    disarmConfirmButton(button, text);
+  });
+  return button;
+}
+
+function armConfirmButton(button, text, confirmText) {
+  button.dataset.armed = "yes";
+  button.textContent = confirmText;
+  button.className = "confirm";
+  button.timer = setTimeout(() => {
+    if (!button.disabled) {
+      disarmConfirmButton(button, text);
+    }
+  }, 5000);
+}
+
+function disarmConfirmButton(button, text) {
+  clearTimeout(button.timer);
+  button.dataset.armed = "";
+  button.textContent = text;
+  button.className = "";
+}
+
 // Crée une cellule de tableau avec du texte
 function makeCell(text) {
   const cell = document.createElement("td");

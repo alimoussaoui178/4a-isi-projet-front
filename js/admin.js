@@ -66,7 +66,7 @@ function makeAdminRow(product) {
   const saveButton = makeButton("Enregistrer", () =>
     saveProduct(product, { name, description, price, stock, available }),
   );
-  const deleteButton = makeButton("Supprimer", () => deleteProduct(product));
+  const deleteButton = makeConfirmButton("Supprimer", "Confirmer la suppression", () => deleteProduct(product));
 
   row.append(
     makeCellWith(name, description),
@@ -131,36 +131,22 @@ async function saveProduct(product, inputs) {
 }
 
 async function deleteProduct(product) {
-  if (!confirm("Supprimer définitivement « " + product.name + " » ?")) {
-    return;
-  }
   try {
     await callApi("/products/" + product.id, "DELETE"); // 204 : pas de contenu
     await refreshAfterChange("Produit « " + product.name + " » supprimé.");
   } catch (error) {
-    if (error.status === 409) {
-      await offerToHide(product);
-    } else {
-      showAdminError(error);
-    }
+    handleExpiredSession(error);
+    showResult("admin-message", deleteProductErrorMessage(error, product), true);
   }
 }
 
 // 409 : le produit est déjà dans un menu ou une commande, la base refuse de le supprimer.
-async function offerToHide(product) {
-  const question =
-    "« " + product.name + " » est utilisé dans un menu ou une commande : il ne peut pas être supprimé.\n" +
-    "Le rendre indisponible à la place ?";
-  if (!confirm(question)) {
-    showResult("admin-message", "Suppression impossible : « " + product.name + " » est déjà utilisé.", true);
-    return;
+function deleteProductErrorMessage(error, product) {
+  if (error.status === 409) {
+    return "« " + product.name + " » est utilisé dans un menu ou une commande : il ne peut pas être supprimé. " +
+      "Pour ne plus le proposer, décochez « Disponible » puis cliquez sur « Enregistrer ».";
   }
-  try {
-    await callApi("/products/" + product.id, "PATCH", { is_available: false });
-    await refreshAfterChange("« " + product.name + " » est maintenant indisponible.");
-  } catch (error) {
-    showAdminError(error);
-  }
+  return adminErrorMessage(error);
 }
 
 async function createProduct(event) {
