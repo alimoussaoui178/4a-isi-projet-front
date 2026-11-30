@@ -2,5 +2,7 @@
 startOrders();
 startAdmin();
 startDayOrders();
+startAdminMenus();
+startAdminClosings();
 startAccount();
 startCatalogue();

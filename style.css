@@ -83,3 +83,20 @@ button {
 [hidden] {
   display: none;
 }
+
+/* Cases à cocher des formulaires admin (jours, produits d'un menu) */
+fieldset {
+  margin: 0 0 12px;
+  border: 1px solid #999;
+}
+
+span.day {
+  display: inline-block;
+  margin: 0 12px 6px 0;
+}
+
+ul.choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

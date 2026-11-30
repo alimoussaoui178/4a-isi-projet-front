@@ -12,6 +12,8 @@ function startAdmin() {
 // Appelée à la connexion : charge tous les tableaux d'administration (rien pour un user simple)
 async function loadAdminScreens() {
   loadAdminProducts();
+  loadAdminMenus();
+  loadAdminClosings();
   await loadAdminUsers(); // d'abord les noms des comptes, affichés dans les commandes
   loadDayOrders();
 }
@@ -196,6 +198,7 @@ async function createProduct(event) {
 // Le message est affiché après le rechargement, qui efface « Chargement… ».
 async function refreshAfterChange(message) {
   await loadAdminProducts();
+  await loadAdminMenus(); // les menus affichent le nom de leurs produits
   await loadCatalogue();
   if (message) {
     showResult("admin-message", message, false);
@@ -224,6 +227,8 @@ function clearAdmin() {
   showMessage("product-form-message", "");
   clearAdminUsers();
   clearDayOrders();
+  clearAdminMenus();
+  clearAdminClosings();
 }
 
 function makeInput(type, value, label) {

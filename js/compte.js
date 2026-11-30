@@ -140,11 +140,16 @@ function canSee(role) {
   return currentUser !== null && currentUser.role === "admin";
 }
 
-// À appeler quand une route protégée répond 401 : le token n'est plus valable.
+// À appeler quand une route protégée répond :
+// - 401 : le token n'est plus valable ;
+// - 403 « Compte bloqué » : un admin a bloqué ce compte pendant qu'il était connecté.
 function handleExpiredSession(error) {
   if (error.status === 401) {
     logout();
     showResult("login-message", "Session expirée. Reconnectez-vous.", true);
+  } else if (error.status === 403 && error.message === "Compte bloqué") {
+    logout();
+    showResult("login-message", "Ce compte est bloqué. Contactez un administrateur.", true);
   }
 }
 
