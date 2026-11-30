@@ -76,6 +76,8 @@ Après une fusion dans `main`, mettre à jour le sous-module côté back : `git 
 | `js/admin.js` | Admin : produits (créer, modifier, supprimer ou rendre indisponible) | `loadAdminScreens()`, `loadAdminProducts()`, `saveProduct()`, `deleteProduct()`, `offerToHide()`, `createProduct()` |
 | `js/admin-comptes.js` | Admin : comptes (bloquer, débloquer) | `loadAdminUsers()`, `setBlocked()` |
 | `js/admin-commandes.js` | Admin : commandes d'un jour (retirée, non retirée) | `loadDayOrders()`, `setOrderStatus()` |
+| `js/admin-menus.js` | Admin : menus (créer, changer les jours servis et la période, supprimer) | `loadAdminMenus()`, `createMenu()`, `saveAvailability()`, `deleteMenu()` |
+| `js/admin-fermetures.js` | Admin : jours de fermeture (fermer un jour, rouvrir) | `loadAdminClosings()`, `createClosing()`, `deleteClosing()` |
 | `js/main.js` | Démarrage de la page | — |
 
 ## Écrans selon le rôle
@@ -85,7 +87,7 @@ Après une fusion dans `main`, mettre à jour le sous-module côté back : `git 
 | Catalogue, menus du jour, fermetures | oui | oui | oui |
 | Connexion, création de compte | oui | — | — |
 | Commander, mes commandes, annuler, mot de passe | — | oui | oui |
-| Administration (produits, comptes, commandes d'un jour) | — | — | oui |
+| Administration (produits, menus, fermetures, comptes, commandes d'un jour) | — | — | oui |
 
 Cacher un écran ne protège rien : c'est le back qui refuse. Un utilisateur simple qui appelle une route admin reçoit **403** (vérifié).
 
@@ -100,6 +102,5 @@ Cacher un écran ne protège rien : c'est le back qui refuse. Un utilisateur sim
 
 ## Ce qui reste à faire
 
-- Écrans admin pour les **menus** (`POST/DELETE /api/menus`, `PATCH /api/menus/{id}/availability`) et les **jours de fermeture** (`POST/DELETE /api/closing-days`) : les routes existent dans le back, pas encore dans le front (pour l'instant, via http://localhost:8000/docs).
 - Mettre à jour le sous-module `front/` du back après la fusion de la pull request.
-- Un utilisateur bloqué pendant qu'il est connecté garde la page ouverte : ses appels reçoivent 403 « Compte bloqué », mais il n'est pas déconnecté automatiquement.
+- Le back ne permet pas de modifier le nom, le prix ou les produits d'un menu (seulement ses jours et sa période) : pour changer un menu, on en crée un nouveau. Un menu déjà commandé ne peut pas être supprimé (409) ; on arrête de le servir avec une date de fin.

@@ -13,6 +13,8 @@
     <script src="js/admin.js" defer></script>
     <script src="js/admin-comptes.js" defer></script>
     <script src="js/admin-commandes.js" defer></script>
+    <script src="js/admin-menus.js" defer></script>
+    <script src="js/admin-fermetures.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -182,6 +184,111 @@
           <button type="submit">Créer le produit</button>
         </form>
         <p id="product-form-message" role="status"></p>
+
+        <h3>Menus</h3>
+        <p>
+          <button type="button" id="menus-refresh">Actualiser</button>
+          <span id="menus-message" role="status"></span>
+        </p>
+        <div class="table-scroll">
+          <table id="admin-menus-table">
+            <thead>
+              <tr><th>Nom</th><th>Composition</th><th>Prix</th><th>Servi</th><th>Action</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h4>Changer les jours d'un menu</h4>
+        <form id="availability-form">
+          <p>
+            <label for="availability-menu">Menu</label>
+            <select id="availability-menu" name="menu"></select>
+          </p>
+          <fieldset>
+            <legend>Jours servis</legend>
+              <span class="day"><input type="checkbox" id="avail-day-0" name="weekdays" value="0"> <label for="avail-day-0" class="inline">lundi</label></span>
+              <span class="day"><input type="checkbox" id="avail-day-1" name="weekdays" value="1"> <label for="avail-day-1" class="inline">mardi</label></span>
+              <span class="day"><input type="checkbox" id="avail-day-2" name="weekdays" value="2"> <label for="avail-day-2" class="inline">mercredi</label></span>
+              <span class="day"><input type="checkbox" id="avail-day-3" name="weekdays" value="3"> <label for="avail-day-3" class="inline">jeudi</label></span>
+              <span class="day"><input type="checkbox" id="avail-day-4" name="weekdays" value="4"> <label for="avail-day-4" class="inline">vendredi</label></span>
+              <span class="day"><input type="checkbox" id="avail-day-5" name="weekdays" value="5"> <label for="avail-day-5" class="inline">samedi</label></span>
+              <span class="day"><input type="checkbox" id="avail-day-6" name="weekdays" value="6"> <label for="avail-day-6" class="inline">dimanche</label></span>
+          </fieldset>
+          <p>
+            <label for="availability-start">Premier jour (facultatif)</label>
+            <input type="date" id="availability-start" name="start_date">
+          </p>
+          <p>
+            <label for="availability-end">Dernier jour (facultatif)</label>
+            <input type="date" id="availability-end" name="end_date">
+          </p>
+          <button type="submit">Enregistrer les jours</button>
+        </form>
+        <p id="availability-message" role="status"></p>
+
+        <h4>Ajouter un menu</h4>
+        <form id="menu-form">
+          <p>
+            <label for="menu-name">Nom</label>
+            <input type="text" id="menu-name" name="name" required>
+          </p>
+          <p>
+            <label for="menu-description">Description (facultative)</label>
+            <input type="text" id="menu-description" name="description">
+          </p>
+          <p>
+            <label for="menu-price">Prix en euros</label>
+            <input type="number" id="menu-price" name="price" min="0" step="0.01" required>
+          </p>
+          <fieldset>
+            <legend>Produits du menu</legend>
+            <ul id="menu-products" class="choices"></ul>
+          </fieldset>
+          <fieldset>
+            <legend>Jours servis</legend>
+              <span class="day"><input type="checkbox" id="new-day-0" name="weekdays" value="0"> <label for="new-day-0" class="inline">lundi</label></span>
+              <span class="day"><input type="checkbox" id="new-day-1" name="weekdays" value="1"> <label for="new-day-1" class="inline">mardi</label></span>
+              <span class="day"><input type="checkbox" id="new-day-2" name="weekdays" value="2"> <label for="new-day-2" class="inline">mercredi</label></span>
+              <span class="day"><input type="checkbox" id="new-day-3" name="weekdays" value="3"> <label for="new-day-3" class="inline">jeudi</label></span>
+              <span class="day"><input type="checkbox" id="new-day-4" name="weekdays" value="4"> <label for="new-day-4" class="inline">vendredi</label></span>
+              <span class="day"><input type="checkbox" id="new-day-5" name="weekdays" value="5"> <label for="new-day-5" class="inline">samedi</label></span>
+              <span class="day"><input type="checkbox" id="new-day-6" name="weekdays" value="6"> <label for="new-day-6" class="inline">dimanche</label></span>
+          </fieldset>
+          <p>
+            <label for="menu-start">Premier jour (facultatif, vide = toute l'année)</label>
+            <input type="date" id="menu-start" name="start_date">
+          </p>
+          <p>
+            <label for="menu-end">Dernier jour (facultatif)</label>
+            <input type="date" id="menu-end" name="end_date">
+          </p>
+          <button type="submit">Créer le menu</button>
+        </form>
+        <p id="menu-form-message" role="status"></p>
+
+        <h3>Jours de fermeture</h3>
+        <p>Un jour fermé : aucun menu, et les commandes sont refusées.</p>
+        <form id="closing-form">
+          <p>
+            <label for="closing-date">Date</label>
+            <input type="date" id="closing-date" name="date" required>
+          </p>
+          <p>
+            <label for="closing-reason">Raison (facultative)</label>
+            <input type="text" id="closing-reason" name="reason">
+          </p>
+          <button type="submit">Fermer ce jour</button>
+        </form>
+        <p id="closings-message" role="status"></p>
+        <div class="table-scroll">
+          <table id="admin-closings-table">
+            <thead>
+              <tr><th>Date</th><th>Raison</th><th>Action</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
 
         <h3>Comptes</h3>
         <p>Un compte bloqué ne peut plus se connecter.</p>
